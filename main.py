@@ -12,11 +12,11 @@ PROOF (LOCK x3, only {slots} change):
 2 LOCK x{scene: orbital greenhouse; action+prop: pruning tomatoes; wardrobe: coveralls; camera: close-up}.
 3 LOCK x{scene: jazz club; action+prop: upright bass; wardrobe: cream suit; camera: wide shot}.
 Reuse: rewrite anchors once, freeze; fix seed+ref.
-QC @100% vs scene-1 ref: scar L-cheek/cleft/bob identical, eye-gap+nose +/-5%; key cam-left, skin warm-neutral not orange/blue, shadow~1/3 key; eyedropper 4 hex +/-10%, no new hue >5%; fail: raise char-ref/seed, shorten scene, regen."""
+QC @100% vs scene-1 ref: scar L-cheek/cleft/bob identical, eye-gap+nose +/-5%; key cam-left, skin warm-neutral not orange/blue, shadow~1/3 key; eyedropper 4 hex +/-10%, no new hue >5%; fail: raise ref weight, lock seed, cut scene, regen."""
 
 
 def main() -> None:
-    assert len(ENTRY) <= 999, f"entry too long: {len(ENTRY)} chars"
+    assert len(ENTRY.encode("utf-8")) <= 1000, "entry over 1000 bytes"
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
